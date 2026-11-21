@@ -1,0 +1,317 @@
+:root {
+  --cinema-ease: cubic-bezier(.19,.8,.24,1);
+  --cinema-accent: #efd25b;
+  --cinema-rust: #a34529;
+}
+
+/* The introduction uses the same layout before, during, and after playback. */
+[data-cinematic="enter"] .masthead {
+  animation: masthead-register .72s var(--cinema-ease) both;
+}
+
+[data-cinematic="enter"] .feature-hero [data-cinema-panel] {
+  animation: panel-register 1.15s .05s var(--cinema-ease) both;
+}
+
+[data-cinematic="enter"] .feature-hero [data-cinema-caption] {
+  animation: caption-register .7s .35s var(--cinema-ease) both;
+}
+
+[data-cinematic="enter"] .feature-hero [data-cinema-panel]:focus-within {
+  animation: none;
+}
+
+@keyframes masthead-register {
+  from { opacity: .2; translate: 0 -8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes panel-register {
+  from { opacity: .34; clip-path: inset(0 94% 0 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+
+@keyframes caption-register {
+  from { opacity: .4; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.masthead nav a {
+  position: relative;
+}
+
+.masthead nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -.36rem;
+  height: 1px;
+  background: var(--cinema-rust);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .32s var(--cinema-ease);
+}
+
+.masthead nav a:hover::after,
+.masthead nav a[data-scroll-current]::after {
+  transform: scaleX(1);
+}
+
+/* Machined silhouettes distinguish paging, section travel, and opening a detail. */
+.gesture-arrow {
+  --arrow-angle: 0deg;
+  --arrow-travel-x: 0px;
+  --arrow-travel-y: 0px;
+  --arrow-profile: polygon(5% 42%,58% 42%,58% 20%,96% 50%,58% 80%,58% 58%,5% 58%);
+  display: inline-block;
+  position: relative;
+  width: 1.22em;
+  height: 1em;
+  flex: none;
+  line-height: 1;
+  vertical-align: -.13em;
+  transform: translate(var(--arrow-travel-x),var(--arrow-travel-y)) rotate(var(--arrow-angle));
+  transition: transform .36s var(--cinema-ease);
+}
+
+.gesture-arrow::before,
+.gesture-arrow::after {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  transform: none;
+  background: currentColor;
+}
+
+.gesture-arrow::before {
+  content: "";
+  clip-path: var(--arrow-profile);
+}
+
+.gesture-arrow::after {
+  content: none;
+}
+
+.gesture-arrow.arrow-left {
+  --arrow-angle: 180deg;
+}
+
+.gesture-arrow.arrow-down {
+  --arrow-angle: 90deg;
+  --arrow-profile: polygon(38% 14%,50% 14%,50% 42%,76% 42%,59% 23%,70% 16%,98% 50%,70% 84%,59% 77%,76% 58%,50% 58%,50% 86%,38% 86%);
+}
+
+.gesture-arrow.arrow-down::after {
+  content: "";
+  clip-path: polygon(10% 22%,21% 22%,21% 78%,10% 78%);
+  opacity: .55;
+}
+
+.gesture-arrow.arrow-diagonal {
+  --arrow-angle: -45deg;
+  --arrow-profile: polygon(4% 45%,58% 45%,58% 29%,91% 50%,58% 71%,58% 55%,4% 55%);
+}
+
+.gesture-arrow.arrow-diagonal::after {
+  content: "";
+  clip-path: polygon(68% 15%,91% 15%,91% 30%,84% 30%,84% 23%,68% 23%,68% 15%,68% 85%,68% 77%,84% 77%,84% 70%,91% 70%,91% 85%,68% 85%);
+  opacity: .55;
+}
+
+.hero-cta:hover .gesture-arrow,
+.hero-cta:focus-visible .gesture-arrow {
+  --arrow-travel-y: 4px;
+}
+
+button:hover .gesture-arrow.arrow-left,
+button:focus-visible .gesture-arrow.arrow-left {
+  --arrow-travel-x: -5px;
+}
+
+button:hover .gesture-arrow.arrow-right,
+button:focus-visible .gesture-arrow.arrow-right {
+  --arrow-travel-x: 5px;
+}
+
+:is(a,button):is(:hover,:focus-visible) .gesture-arrow.arrow-diagonal,
+.project-row.is-preview .gesture-arrow.row-arrow {
+  --arrow-travel-x: 4px;
+  --arrow-travel-y: -4px;
+  transform: translate(var(--arrow-travel-x),var(--arrow-travel-y)) rotate(-45deg);
+}
+
+/* These silhouettes belong to the cue only. The operating-system pointer stays visible. */
+.pointer-cue {
+  --cue-angle: 0deg;
+  --cue-accent: #efce76;
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 30;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 9px 5px 6px;
+  max-width: min(220px,calc(100vw - 34px));
+  min-height: 31px;
+  color: #f9e6c6;
+  background: #1b1815;
+  border: 1px solid #94684e;
+  box-shadow: 3px 3px 0 #9a4c302e;
+  font: 600 .68rem/1.25 var(--mono);
+  white-space: normal;
+}
+
+.pointer-cue[hidden] { display: none; }
+
+.pointer-cue[data-left="true"] {
+  flex-direction: row-reverse;
+  padding-inline: 9px 6px;
+}
+
+.pointer-cue .gesture-arrow {
+  --arrow-angle: var(--cue-angle);
+  width: 18px;
+  height: 18px;
+  color: var(--cue-accent);
+  transform: rotate(var(--cue-angle));
+  transition: none;
+}
+
+.pointer-cue .gesture-arrow::before,
+.pointer-cue .gesture-arrow::after {
+  content: "";
+  clip-path: none;
+}
+
+.pointer-cue[data-kind="jump"] .gesture-arrow::before,
+.pointer-cue[data-kind="jump"] .gesture-arrow::after,
+.pointer-cue[data-kind="up"] .gesture-arrow::before,
+.pointer-cue[data-kind="up"] .gesture-arrow::after {
+  inset: 2px 2px 8px;
+  clip-path: polygon(1% 0,50% 56%,99% 0,99% 34%,50% 100%,1% 34%);
+}
+
+.pointer-cue:is([data-kind="jump"],[data-kind="up"]) .gesture-arrow::after {
+  translate: 0 6px;
+  opacity: .5;
+}
+
+.pointer-cue:is([data-kind="jump"],[data-kind="up"]) .gesture-arrow::before {
+  animation: cue-chute .35s var(--cinema-ease) both;
+}
+
+@keyframes cue-chute {
+  from { translate: 0 -3px; opacity: .45; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+.pointer-cue:is([data-kind="previous"],[data-kind="next"]) .gesture-arrow::before {
+  inset: 2px 1px 2px 7px;
+  clip-path: polygon(0 8%,31% 8%,100% 50%,31% 92%,0 92%,63% 50%);
+}
+
+.pointer-cue:is([data-kind="previous"],[data-kind="next"]) .gesture-arrow::after {
+  inset: 4px 10px 4px 2px;
+  clip-path: polygon(0 22%,26% 22%,26% 0,52% 0,52% 100%,26% 100%,26% 78%,0 78%,0 22%,78% 22%,100% 22%,100% 78%,78% 78%,78% 22%);
+  opacity: .62;
+}
+
+.pointer-cue[data-kind="inspect"] .gesture-arrow::before {
+  inset: 2px;
+  background:
+    linear-gradient(currentColor 0 0) left top/6px 1px,
+    linear-gradient(currentColor 0 0) left top/1px 6px,
+    linear-gradient(currentColor 0 0) right bottom/6px 1px,
+    linear-gradient(currentColor 0 0) right bottom/1px 6px;
+  background-repeat: no-repeat;
+}
+
+.pointer-cue[data-kind="inspect"] .gesture-arrow::after {
+  inset: 6px;
+  background: transparent;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+  animation: cue-focus .34s var(--cinema-ease) both;
+}
+
+@keyframes cue-focus {
+  from { scale: .55; opacity: .45; }
+  to { scale: 1; opacity: 1; }
+}
+
+.pointer-cue[data-kind="external"] .gesture-arrow::before {
+  inset: 5px 5px 2px 2px;
+  border: 1px solid currentColor;
+  border-right-color: transparent;
+  background: transparent;
+  opacity: .66;
+}
+
+.pointer-cue[data-kind="external"] .gesture-arrow::after {
+  inset: 1px 1px 6px 6px;
+  clip-path: polygon(23% 0,100% 0,100% 77%,80% 77%,80% 35%,12% 100%,0 88%,65% 20%,23% 20%);
+}
+
+.pointer-cue:is([data-kind="orbit-idle"],[data-kind="orbit-drag"]) {
+  --cue-accent: #f8d566;
+  border-color: #b68a48;
+}
+
+.pointer-cue[data-kind="orbit-idle"] .gesture-arrow::before {
+  inset: 3px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  opacity: .8;
+}
+
+.pointer-cue[data-kind="orbit-idle"] .gesture-arrow::after {
+  background:
+    linear-gradient(currentColor 0 0) center/3px 3px,
+    linear-gradient(currentColor 0 0) center top/1px 4px,
+    linear-gradient(currentColor 0 0) center bottom/1px 4px,
+    linear-gradient(currentColor 0 0) left center/4px 1px,
+    linear-gradient(currentColor 0 0) right center/4px 1px;
+  background-repeat: no-repeat;
+}
+
+.pointer-cue[data-kind="orbit-drag"] .gesture-arrow::before {
+  inset: 2px;
+  border: 1px solid currentColor;
+  border-color: currentColor transparent currentColor transparent;
+  border-radius: 50%;
+  background: transparent;
+  transform: rotate(-27deg);
+}
+
+.pointer-cue[data-kind="orbit-drag"] .gesture-arrow::after {
+  background:
+    conic-gradient(from 18deg at 100% 0,transparent 262deg,currentColor 262deg 305deg,transparent 305deg) right 1px top 2px/5px 5px,
+    conic-gradient(from 18deg at 0 100%,transparent 82deg,currentColor 82deg 125deg,transparent 125deg) left 1px bottom 2px/5px 5px;
+  background-repeat: no-repeat;
+}
+
+.pointer-cue[data-kind="orbit-drag"][data-streak="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 9px auto auto -14px;
+  width: 11px;
+  height: 11px;
+  transform: rotate(var(--streak-tilt,0deg)) skewX(-22deg);
+  background:
+    linear-gradient(90deg,transparent,var(--cue-accent)) left 0 top 2px/11px 1px,
+    linear-gradient(90deg,transparent,var(--cue-accent)) left 2px bottom 2px/9px 1px;
+  background-repeat: no-repeat;
+  opacity: .78;
+}
+
+.pointer-cue[data-kind="orbit-drag"][data-streak="true"][data-left="true"]::before {
+  inset-inline: auto -14px;
+  transform: rotate(calc(-1 * var(--streak-tilt,0deg))) skewX(22deg) scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce), (hover:none) and (pointer:coarse) {
+  .pointer-cue { display: none; }
+}

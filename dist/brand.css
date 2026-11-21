@@ -1,0 +1,83 @@
+.personal-brand {
+  --brand-plate: #2a231b;
+  --brand-letter: #f3e3c5;
+  --brand-accent: #e1a862;
+  --brand-rule: #947d61;
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  min-height: 44px;
+  align-items: center;
+  gap: .62rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.personal-brand-monogram {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  width: 42px;
+  height: 36px;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  padding-right: 1px;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+  background: var(--brand-plate);
+  color: var(--brand-letter);
+  font: 700 1.18rem/1 var(--instrument-display, var(--title));
+  letter-spacing: -.07em;
+  transition: transform .24s ease;
+}
+
+.personal-brand-monogram::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  border: 1px solid var(--brand-rule);
+  clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 0 100%);
+}
+
+.personal-brand-monogram b:last-child {
+  color: var(--brand-accent);
+}
+
+.personal-brand-name {
+  font: 700 .98rem/1.1 var(--instrument-display, var(--title));
+  letter-spacing: -.025em;
+}
+
+.personal-brand:hover .personal-brand-monogram,
+.personal-brand:focus-visible .personal-brand-monogram {
+  transform: translateY(-2px);
+}
+
+.personal-brand:hover .personal-brand-name {
+  color: var(--rust);
+}
+
+.personal-brand:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 4px;
+}
+
+html[data-theme="dark"] .personal-brand {
+  --brand-plate: #34291f;
+  --brand-rule: #b48a65;
+  --brand-accent: #f1c277;
+}
+
+@media (max-width: 600px) {
+  .personal-brand-name {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .personal-brand:hover .personal-brand-monogram,
+  .personal-brand:focus-visible .personal-brand-monogram {
+    transform: none;
+  }
+}

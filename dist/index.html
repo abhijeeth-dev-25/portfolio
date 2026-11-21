@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ebe3d3">
+<meta name="description" content="Abhijeethkar Geddam, software developer in Hyderabad building full-stack web and local-first desktop applications.">
+<title>Abhijeethkar Geddam — Developer Portfolio</title>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hero.css">
+<link rel="stylesheet" href="archive.css">
+<link rel="stylesheet" href="profile.css">
+<link rel="stylesheet" href="cinematic.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="hud.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="instrument.css">
+<link rel="stylesheet" href="showcase.css">
+<link rel="stylesheet" href="showcase-motion.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="brand.css">
+<script type="module" src="app.js"></script><script type="module" src="notebook.mjs"></script>
+<script type="module" src="profile.mjs"></script>
+<script type="module" src="cinematic.mjs"></script>
+<script type="module" src="instrument.mjs"></script>
+<script type="module" src="studio.mjs"></script>
+<script type="module" src="interface.js"></script>
+</head>
+<body>
+<header class="masthead" id="top">
+<a href="#top" class="personal-brand" aria-label="Abhijeethkar Geddam, home"><span class="personal-brand-monogram" aria-hidden="true"><b>A</b><b>G</b></span><span class="personal-brand-name" aria-hidden="true">Abhijeethkar</span></a>
+<nav aria-label="Main"><a href="#work" data-mechanical><span data-decipher>Work</span></a><a href="#profile" data-mechanical><span data-decipher>Profile</span></a><a href="#notebook" data-mechanical><span data-decipher>Process</span></a><a href="#contact" data-mechanical><span data-decipher>Contact</span></a></nav>
+<div class="masthead-controls">
+<button type="button" id="theme-toggle" aria-pressed="false" aria-label="Dark mode" hidden><i aria-hidden="true"></i><span>Dark mode</span></button>
+<button type="button" id="motion-toggle" aria-pressed="false" data-cue="Toggle animation">Motion on</button>
+<div id="ferric-commands"></div>
+</div>
+</header>
+<main>
+<div class="feature-hero">
+<section class="opening" id="intro" data-scene="0" aria-labelledby="intro-name">
+<div class="hero-index entrance"><span>DEVELOPER PORTFOLIO</span><span>JAVASCRIPT <b>×</b> RUST</span></div>
+<h1 class="hero-name" id="intro-name"><span class="hero-long-name"><span>Abhijeethkar</span></span> <span><span>Geddam<span class="hero-period">.</span></span></span></h1>
+<div class="hero-profile entrance" data-cinema-caption>
+
+<div class="hero-bio">
+<p class="hero-role">Full-stack web<br><em>and desktop apps.</em></p>
+<p>I’m a software developer in Hyderabad. I build web and desktop applications that turn data, APIs, and services into usable workflows.</p>
+<ul class="hero-stack" aria-label="Technical focus"><li>React</li><li>TypeScript</li><li>Node.js</li><li>Rust · Tauri</li></ul>
+</div>
+</div>
+<div class="opening-foot entrance" data-cinema-caption><a class="hero-cta" href="#work" data-cue="Scroll to projects" data-cue-kind="jump" data-mechanical><span data-decipher>Explore projects</span> <i class="gesture-arrow arrow-down" aria-hidden="true"></i></a><a class="underlink" href="#profile" data-cue="View developer profile">View profile <i class="gesture-arrow arrow-diagonal" aria-hidden="true"></i></a></div>
+</section>
+
+<figure class="hero-portrait hero-avatar" data-cinema-panel><div class="portrait-image"><img src="github-avatar.png" alt="Abhijeethkar Geddam’s GitHub profile mark" width="460" height="460" fetchpriority="high"></div><figcaption><a href="https://github.com/abhijeeth-dev-25" data-cue-kind="external" data-cue="Open GitHub profile">@abhijeeth-dev-25 <i class="gesture-arrow arrow-diagonal" aria-hidden="true"></i></a></figcaption></figure>
+</div>
+<section class="film" aria-label="Ferric portfolio and projects">
+<div class="stage" data-view="project" role="region" aria-labelledby="stage-name">
+  <header class="stage-top">
+    <div class="stage-title">
+      <span class="stage-status"><i aria-hidden="true"></i> 3D preview</span>
+      <span id="stage-name">Project viewer</span>
+    </div>
+    <a class="stage-demo-link" href="#studio" data-cue="Go to MenuDot walkthrough">Try MenuDot <i class="gesture-arrow arrow-down" aria-hidden="true"></i></a>
+  </header>
+  <div class="stage-viewport">
+    <div class="stage-art"><canvas id="scene" tabindex="0" aria-label="Interactive 3D model. Drag or use the arrow keys to orbit."></canvas></div>
+    <div class="aim" aria-hidden="true"></div>
+  </div>
+  <div class="stage-details">
+    <button type="button" class="stage-project" id="project-open" data-cue="Open case study" data-cue-kind="inspect">
+      <span class="stage-project-copy">
+        <span class="stage-project-meta"><span id="preview-stack"></span><span id="preview-domain"></span></span>
+        <strong id="preview-name"></strong>
+        <span id="preview-summary"></span>
+      </span>
+      <span class="preview-action">Open case study <i class="gesture-arrow arrow-diagonal" aria-hidden="true"></i></span>
+    </button>
+    <div class="stage-paging" role="group" aria-label="Browse project previews">
+      <button type="button" data-stage-step="-1" aria-label="Previous project" data-cue="Previous project"><i class="gesture-arrow arrow-left" aria-hidden="true"></i></button>
+      <button type="button" data-stage-step="1" aria-label="Next project" data-cue="Next project"><i class="gesture-arrow arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="stage-bottom">
+    <span id="hint">Drag to orbit</span>
+    <span id="coordinates" aria-hidden="true">YAW 000°</span>
+    <button id="pause" type="button" aria-pressed="false">Pause motion</button>
+  </div>
+  <div class="stage-progress" id="progress" aria-hidden="true"></div>
+</div>
+<div class="narrative">
+<section class="chapter archive" id="work" data-scene="1" aria-labelledby="archive-title">
+<div class="archive-heading" data-reveal="left"><div><p class="kicker">PROJECT ARCHIVE</p><h2 id="archive-title">Selected<br>work<span class="accent-period">.</span></h2></div><span id="archive-total" class="archive-total" aria-label="Selected project count">00</span></div>
+<div class="archive-filters" role="group" aria-label="Filter projects"><button type="button" data-project-filter="all" aria-pressed="true">All</button><button type="button" data-project-filter="javascript" aria-pressed="false">JavaScript</button><button type="button" data-project-filter="rust" aria-pressed="false">Rust</button><button type="button" data-project-filter="typescript" aria-pressed="false">TypeScript</button><button type="button" data-project-filter="c" aria-pressed="false">C</button></div>
+<div class="archive-bar"><span id="project-status" aria-live="polite">01 / 00</span><div class="archive-arrows"><button type="button" id="project-prev" aria-label="Previous project" data-cue="Previous project"><i class="gesture-arrow arrow-left" aria-hidden="true"></i></button><button type="button" id="project-next" aria-label="Next project" data-cue="Next project"><i class="gesture-arrow arrow-right" aria-hidden="true"></i></button></div></div>
+<div id="project-list" class="project-list" aria-label="Project index"></div>
+<p class="archive-instruction">Use the left and right arrow keys to browse.</p>
+</section>
+
+</div>
+</section>
+<section class="menudot-studio" id="studio" aria-labelledby="menudot-title">
+  <header class="md-intro" data-reveal="up">
+    <div>
+      <p class="kicker">INTERACTIVE STUDIO</p>
+      <h2 id="menudot-title">From table<br>to kitchen<span>.</span></h2>
+    </div>
+    <div class="md-intro-copy">
+      <p>Pick a table, order as a guest, then switch to the kitchen and update the ticket. Switch back to see what the guest sees.</p>
+      <a href="?project=menudot#work" data-project-link="menudot" data-cue="Open MenuDot case study" data-cue-kind="inspect">Read the MenuDot case study <i class="gesture-arrow arrow-diagonal" aria-hidden="true"></i></a>
+    </div>
+  </header>
+  <div class="md-console" aria-label="MenuDot ordering walkthrough">
+    <header class="md-console-head">
+      <div class="md-table-field">
+        <label for="md-table">Sample table</label>
+        <select id="md-table">
+          <option value="01">Table 01</option>
+          <option value="02">Table 02</option>
+          <option value="03">Table 03</option>
+          <option value="04">Table 04</option>
+        </select>
+      </div>
+      <div class="md-modes" role="group" aria-label="Ordering role">
+        <button type="button" data-md-mode="guest" aria-controls="md-guest" aria-pressed="true">Guest</button>
+        <button type="button" data-md-mode="kitchen" aria-controls="md-kitchen" aria-pressed="false">Kitchen</button>
+      </div>
+    </header>
+    <div class="md-console-body">
+      <div class="md-workspace">
+        <section id="md-guest" class="md-pane" aria-labelledby="md-menu-title">
+          <div class="md-pane-head">
+            <h3 id="md-menu-title">Sample menu</h3>
+            <p>Choose items for the selected table.</p>
+          </div>
+          <ul id="md-menu" class="md-menu"></ul>
+          <div class="md-submit-area">
+            <p id="md-cart-total" class="md-cart-total">0 items · ₹0</p>
+            <button type="button" class="md-primary" id="md-submit" disabled>Send sample order</button>
+          </div>
+        </section>
+        <section id="md-kitchen" class="md-pane" aria-labelledby="md-kitchen-title" hidden>
+          <div class="md-pane-head">
+            <h3 id="md-kitchen-title">Kitchen queue</h3>
+            <p>Choose a ticket to inspect its items and advance the order.</p>
+          </div>
+          <div id="md-queue" class="md-queue" aria-label="Tickets by table"></div>
+          <div class="md-submit-area">
+            <p id="md-kitchen-action"></p>
+            <button type="button" class="md-primary" id="md-advance" disabled>Start preparing</button>
+          </div>
+        </section>
+      </div>
+      <aside class="md-ticket" aria-labelledby="md-ticket-title">
+        <div class="md-ticket-head">
+          <p id="md-ticket-table">Table 01</p>
+          <span id="md-ticket-number"></span>
+        </div>
+        <h3 id="md-ticket-title">Order ticket</h3>
+        <p id="md-ticket-status" class="md-ticket-status">No order sent</p>
+        <ol class="md-steps" aria-label="Order progress" hidden>
+          <li data-md-status="received">Received</li>
+          <li data-md-status="preparing">Preparing</li>
+          <li data-md-status="ready">Ready</li>
+        </ol>
+        <ul id="md-ticket-items" class="md-ticket-items" hidden></ul>
+        <p id="md-ticket-total" class="md-ticket-total" hidden></p>
+      </aside>
+    </div>
+    <footer class="md-console-foot">
+      <p>Portfolio prototype of Abhijeethkar’s MenuDot workflow. Orders stay in this browser. No kitchen or payment is connected.</p>
+      <button type="button" class="md-reset" id="md-reset">Reset demo</button>
+    </footer>
+    <p id="md-live" class="md-live" role="status"></p>
+  </div>
+</section>
+<section class="notebook" id="notebook" aria-labelledby="notebook-title">
+<div class="notebook-intro" data-reveal="left"><p class="kicker">ENGINEERING NOTEBOOK</p><h2 id="notebook-title">How I<br> build<span class="accent-period">.</span></h2><p>Design notes from my projects, with a concrete check for each workflow.</p></div>
+<div class="notebook-workbench" data-reveal="right">
+<div class="notebook-tabs" role="group" aria-label="Engineering topics">
+<button type="button" data-note="0" aria-pressed="true" data-cue="Inspect QR ordering">QR ordering</button>
+<button type="button" data-note="1" aria-pressed="false" data-cue="Inspect approvals">Desktop approvals</button>
+<button type="button" data-note="2" aria-pressed="false" data-cue="Inspect C memory">C visualization</button>
+</div>
+<article id="notebook-card">
+<div class="notebook-context"><span id="notebook-stack">PRODUCT DESIGN / MENUDOT</span><a id="notebook-case" href="?project=menudot#work" data-project-link="menudot" data-cue="Open case study" data-cue-kind="inspect">Read case study <i class="gesture-arrow arrow-diagonal" aria-hidden="true"></i></a></div>
+<h3 id="notebook-heading">Keep the table with the order.</h3>
+<p id="notebook-description">A QR scan starts at a table, but its context has to survive menu browsing, checkout, and order tracking. The staff view should show the same order state the diner sees.</p>
+<pre><code id="notebook-code">Scan table QR → Browse menu → Place order → Track status</code></pre>
+<div class="notebook-check"><strong>What to check</strong><p id="notebook-check">Open two table links in separate browser sessions. Confirm that each order stays with the right table.</p></div>
+</article>
+</div>
+</section>
+<section class="developer-profile" id="profile" aria-labelledby="developer-profile-title">
+  <div class="profile-summary" data-reveal="left">
+    <p class="kicker">Developer profile</p>
+    <h2 id="developer-profile-title">Engineering<br>in practice<span class="accent-period">.</span></h2>
+    <p>I’m a software developer in Hyderabad. I build web and desktop applications, integrating interfaces, APIs, and data into workflows people can use.</p>
+    <a class="profile-resume" href="resume.html" data-cue="Open printable résumé">View résumé <i class="gesture-arrow arrow-diagonal" aria-hidden="true"></i></a>
+  </div>
+  <div class="profile-record" data-reveal="right">
+    <div class="profile-record-header">
+      <div>
+        <p class="profile-label">Software developer</p>
+        <h3>Abhijeethkar Geddam</h3>
+        <p>Full-stack web and desktop applications</p>
+      </div>
+      <dl>
+        <div><dt>Based in</dt><dd>Hyderabad, Telangana, India</dd></div>
+      </dl>
+    </div>
+    <div class="profile-evidence">
+      <h3>Technical skills</h3>
+      <dl>
+        <div><dt>Languages</dt><dd>JavaScript (ES6+), TypeScript, Rust (project experience), C (DSA foundations)</dd></div>
+        <div><dt>MERN stack</dt><dd>MongoDB, Express.js, React.js, Node.js</dd></div>
+        <div><dt>Frontend</dt><dd>HTML5, CSS3, Tailwind CSS, Redux Toolkit, TanStack Query, Vite</dd></div>
+        <div><dt>Backend &amp; AI</dt><dd>REST APIs, JWT, OAuth, WebSockets, LangChain, Model Context Protocol (MCP)</dd></div>
+        <div><dt>Desktop &amp; data</dt><dd>Tauri 2, SQLite, Firebase</dd></div>
+        <div><dt>Tools</dt><dd>Git, GitHub, Postman, Docker, VS Code</dd></div>
+      </dl>
+      <div class="profile-evidence-links" aria-label="Featured projects">
+        <a href="?project=menudot#work" data-project-link="menudot" data-cue="Open MenuDot case study">MenuDot <i class="gesture-arrow arrow-diagonal" aria-hidden="true"></i></a>
+        <a href="?project=omnidot#work" data-project-link="omnidot" data-cue="Open OmniDot case study">OmniDot <i class="gesture-arrow arrow-diagonal" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="profile-contact" id="contact" aria-labelledby="profile-contact-title">
+  <div class="profile-contact-heading" data-reveal="left">
+    <p class="kicker">Contact</p>
+    <h2 id="profile-contact-title">Let’s build<br>something<span class="accent-period">.</span></h2>
+    <p>Have a project or engineering opportunity in mind? Tell me what you’re working on.</p>
+    <p class="profile-contact-address">abhijeethkar.geddam.dev@gmail.com</p>
+    <div class="profile-contact-actions">
+      <a class="profile-email" id="profile-email" href="mailto:abhijeethkar.geddam.dev@gmail.com" data-cue="Open mail app" data-mechanical><span data-decipher>Email me</span> <i class="gesture-arrow arrow-diagonal" aria-hidden="true"></i></a>
+      <button type="button" id="profile-copy" hidden data-cue="Copy email address">Copy address</button>
+    </div>
+    <p class="profile-copy-status" id="profile-copy-status" role="status"></p>
+  </div>
+  <div class="profile-socials" data-reveal="right">
+    <p>Hyderabad, Telangana, India</p>
+    <ul aria-label="Professional profiles and résumé">
+      <li><a href="https://github.com/abhijeeth-dev-25" data-cue="Open GitHub" data-cue-kind="external"><span>GitHub</span><span>abhijeeth-dev-25</span><i class="gesture-arrow arrow-diagonal" aria-hidden="true"></i></a></li>
+      <li><a href="https://www.linkedin.com/in/abhijeethkar-geddam/" data-cue="Open LinkedIn" data-cue-kind="external"><span>LinkedIn</span><span>abhijeethkar-geddam</span><i class="gesture-arrow arrow-diagonal" aria-hidden="true"></i></a></li>
+      <li><a href="resume.html" data-cue="Open printable résumé"><span>Résumé</span><span>Print or save as PDF</span><i class="gesture-arrow arrow-diagonal" aria-hidden="true"></i></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer><span>ABHIJEETHKAR GEDDAM / DEVELOPER PORTFOLIO</span><a href="#top" data-cue="Return to the opening" data-cue-kind="up">Back to top <i class="gesture-arrow arrow-up" aria-hidden="true"></i></a></footer>
+<dialog id="notes" class="case-dialog" aria-labelledby="note-title">
+<div class="case-bar"><span id="case-index">01 / 00</span><span id="case-share-status" role="status"></span><button type="button" id="case-share">Copy link</button><button id="close" type="button">Close <span aria-hidden="true">×</span></button></div>
+<div class="case-cover"><p class="kicker" id="case-stack"></p><h2 id="note-title"></h2><p id="case-status" class="case-status"></p><p id="case-lede"></p></div>
+<div class="case-body">
+<div class="case-views" role="group" aria-label="Case study view"><button data-view="0" aria-pressed="true">Overview</button><button data-view="1" aria-pressed="false">Architecture</button><button data-view="2" aria-pressed="false">Trade-offs</button><button data-view="3" aria-pressed="false">Validation</button></div>
+<div class="case-content"><h3 id="case-heading"></h3><p id="note-body"></p><dl class="case-evidence" id="case-evidence"><div><dt>Design scope</dt><dd id="case-scope"></dd></div><div><dt>Shown here</dt><dd id="case-proof"></dd></div></dl><figure class="case-project-image" id="case-project-image" hidden><img alt="" loading="lazy"><figcaption></figcaption></figure><ol id="case-pipeline"></ol><pre id="note-code"></pre><a id="case-code-link" class="case-code-link" hidden>View excerpt in source <i class="gesture-arrow arrow-diagonal" aria-hidden="true"></i></a></div>
+<div class="case-artifacts" id="case-artifacts" hidden>
+  <a id="case-walkthrough" hidden>Try ordering walkthrough <i class="gesture-arrow arrow-diagonal" aria-hidden="true"></i></a>
+  <a id="case-source" hidden>Source on GitHub <i class="gesture-arrow arrow-diagonal" aria-hidden="true"></i></a>
+  <a id="case-live" hidden>Live project <i class="gesture-arrow arrow-diagonal" aria-hidden="true"></i></a>
+</div>
+<div class="case-footer"><button id="case-prev" type="button" aria-label="Previous case study"><i class="gesture-arrow arrow-left" aria-hidden="true"></i> <span></span></button><button id="case-next" type="button" aria-label="Next case study"><span></span> <i class="gesture-arrow arrow-right" aria-hidden="true"></i></button></div>
+</div>
+</dialog>
+<div class="pointer-cue" id="pointer-cue" aria-hidden="true" hidden><i class="gesture-arrow" aria-hidden="true"></i><span></span></div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+/* The frame responds to the live view. It never sits over the project details. */
+.stage-viewport::after {
+  content: "";
+  position: absolute;
+  inset: clamp(9px,1.5vw,20px);
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,transparent,#efb471,transparent) center top / 72% 1px,
+    linear-gradient(90deg,transparent,#efb471,transparent) center bottom / 72% 1px;
+  background-repeat: no-repeat;
+  opacity: 0;
+  scale: .96;
+  transition: opacity .28s ease, scale .4s var(--cinema-ease);
+}
+
+.stage[data-changing="true"] .stage-viewport::after {
+  opacity: .68;
+  scale: 1;
+}
+
+.stage.is-grabbing .stage-viewport::after {
+  opacity: .4;
+  scale: 1;
+  background-image:
+    linear-gradient(90deg,transparent,var(--js),transparent),
+    linear-gradient(90deg,transparent,var(--js),transparent);
+}
+
+.stage-viewport .aim {
+  transition: opacity .18s ease, transform .25s var(--cinema-ease), border-color .2s ease;
+}
+
+.stage.is-grabbing .stage-viewport .aim {
+  transform: translate(-50%,-50%) rotate(45deg) scale(1.08);
+  border-radius: 35%;
+}
+
+.stage #hint {
+  transition: color .2s ease;
+}
+
+.stage.is-grabbing #hint {
+  color: var(--js);
+}
+
+.stage-details #project-open .preview-action {
+  justify-self: start;
+  position: relative;
+  isolation: isolate;
+}
+
+.stage-details #project-open .preview-action::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -4px;
+  height: 1px;
+  background: currentColor;
+  opacity: .74;
+  transform: scaleX(.23);
+  transform-origin: left;
+  transition: transform .38s var(--cinema-ease);
+}
+
+.stage-details #project-open:is(:hover,:focus-visible) .preview-action::after {
+  transform: scaleX(1);
+}
+
+.stage-paging [data-stage-step] {
+  --paging-nudge: 0;
+}
+
+.stage-paging [data-stage-step]:is(:hover,:focus-visible) {
+  --paging-nudge: 4px;
+}
+
+.stage-paging [data-stage-step]:is(:hover,:focus-visible) .arrow-left {
+  --arrow-travel-x: calc(-1 * var(--paging-nudge));
+}
+
+.stage-paging [data-stage-step]:is(:hover,:focus-visible) .arrow-right {
+  --arrow-travel-x: var(--paging-nudge);
+}
+
+.stage-paging [data-stage-step]:active .gesture-arrow {
+  --arrow-travel-x: 0px;
+}
+
+.stage:has(#pause[aria-pressed="true"]) .stage-viewport::after {
+  opacity: 0;
+}
+
+.stage:has(#pause[aria-pressed="true"]) .stage-viewport .aim,
+.stage:has(#pause[aria-pressed="true"]) #hint,
+.stage:has(#pause[aria-pressed="true"]) .preview-action::after,
+.stage:has(#pause[aria-pressed="true"]) .stage-paging .gesture-arrow {
+  transition: none;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .stage-viewport::after { display:none; }
+  .stage.is-grabbing .stage-viewport .aim {
+    transform: translate(-50%,-50%) scale(.82);
+  }
+  .stage-paging [data-stage-step] .gesture-arrow {
+    --arrow-travel-x: 0px;
+  }
+}

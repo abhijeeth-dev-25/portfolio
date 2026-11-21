@@ -1,0 +1,181 @@
+/* Blueprint grid and portrait registration. */
+.feature-hero {
+  --instrument-fine: color-mix(in srgb, var(--ink) 6%, transparent);
+  --instrument-major: color-mix(in srgb, var(--ink) 12%, transparent);
+  --instrument-mark: color-mix(in srgb, var(--rust) 72%, transparent);
+  position: relative;
+  isolation: isolate;
+}
+
+.feature-hero::before,
+.feature-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.feature-hero::before {
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--instrument-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--instrument-major) 1px, transparent 1px),
+    linear-gradient(var(--instrument-fine) 1px, transparent 1px),
+    linear-gradient(90deg, var(--instrument-fine) 1px, transparent 1px);
+  background-size: 88px 88px, 88px 88px, 22px 22px, 22px 22px;
+  background-position: center;
+  mask-image: linear-gradient(transparent 0%, #000 17%, #000 84%, transparent 100%);
+}
+
+.feature-hero::after {
+  z-index: -1;
+  background:
+    linear-gradient(var(--instrument-mark), var(--instrument-mark)) left 5px top 11px / 13px 1px,
+    linear-gradient(var(--instrument-mark), var(--instrument-mark)) left 11px top 5px / 1px 13px,
+    linear-gradient(var(--instrument-mark), var(--instrument-mark)) right 5px top 11px / 13px 1px,
+    linear-gradient(var(--instrument-mark), var(--instrument-mark)) right 11px top 5px / 1px 13px,
+    linear-gradient(var(--instrument-mark), var(--instrument-mark)) left 5px bottom 11px / 13px 1px,
+    linear-gradient(var(--instrument-mark), var(--instrument-mark)) left 11px bottom 5px / 1px 13px,
+    linear-gradient(var(--instrument-mark), var(--instrument-mark)) right 5px bottom 11px / 13px 1px,
+    linear-gradient(var(--instrument-mark), var(--instrument-mark)) right 11px bottom 5px / 1px 13px;
+  background-repeat: no-repeat;
+}
+
+.feature-hero .hero-name {
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+.feature-hero .hero-name > span:nth-child(2) > span {
+  inline-size: max-content;
+}
+
+/* The long given name uses its own size and tracking within the same column. */
+.feature-hero .hero-name > .hero-long-name { font-size: .62em; }
+
+@supports (font-size: 1cqw) {
+  .feature-hero .opening { container-type: inline-size; }
+  .feature-hero .hero-name {
+    display: grid;
+    row-gap: .015em;
+    font-family: var(--instrument-display, var(--title));
+    font-size: min(20cqw, 9rem);
+    font-weight: 650;
+    letter-spacing: -.025em;
+    line-height: 1;
+  }
+
+  .feature-hero .hero-name > span {
+    margin: 0;
+    padding: .025em .06em .08em 0;
+  }
+
+  .feature-hero .hero-name > .hero-long-name {
+    font-size: .8em;
+    letter-spacing: -.018em;
+  }
+}
+
+@supports (-webkit-text-stroke: 1px currentColor) {
+  .hero-name > span:nth-child(2) > span {
+    color: transparent;
+    -webkit-text-stroke: clamp(1px, .011em, 2px) var(--ink);
+  }
+
+  .hero-name .hero-period {
+    color: var(--rust);
+    -webkit-text-stroke: 0;
+  }
+}
+
+.instrument-dimension {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  inline-size: min(var(--name-line, 100%), 100%);
+  margin-block-start: calc(clamp(16px, 3vh, 34px) * -.68);
+  color: var(--rust);
+  font: 600 .65rem/1.25 var(--mono, monospace);
+  letter-spacing: .07em;
+  white-space: nowrap;
+}
+
+.instrument-dimension::before {
+  content: "";
+  flex: 1;
+  height: 7px;
+  border-inline: 1px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  opacity: .72;
+}
+
+.feature-hero .hero-portrait {
+  isolation: isolate;
+  position: relative;
+}
+
+.feature-hero .hero-portrait::before,
+.feature-hero .hero-portrait::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset-block-start: -1.55rem;
+  inset-inline-end: -1.55rem;
+  inline-size: clamp(3rem, 8vw, 5.5rem);
+  aspect-ratio: 1;
+}
+
+.feature-hero .hero-portrait::before {
+  z-index: 1;
+  border: 1px solid var(--instrument-mark);
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, var(--instrument-mark) 0deg 1deg, transparent 1deg 11.25deg);
+  mask-image: radial-gradient(transparent 63%, #000 63% 74%, transparent 74%);
+  animation: instrument-azimuth 22s linear infinite;
+}
+
+.feature-hero .hero-portrait::after {
+  z-index: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 37%, var(--instrument-mark) 38% 39%, transparent 40%),
+    linear-gradient(var(--instrument-mark), var(--instrument-mark)) center / 13px 1px,
+    linear-gradient(var(--instrument-mark), var(--instrument-mark)) center / 1px 13px;
+  background-repeat: no-repeat;
+}
+
+@keyframes instrument-azimuth {
+  to { transform: rotate(1turn); }
+}
+
+html:has(#motion-toggle[aria-pressed="true"]) .feature-hero .hero-portrait::before,
+html:has(#pause[aria-pressed="true"]) .feature-hero .hero-portrait::before,
+.feature-hero .hero-portrait[data-instrument-offscreen]::before {
+  animation-play-state: paused;
+}
+
+html[data-theme="dark"] .feature-hero {
+  --instrument-fine: color-mix(in srgb, var(--ink) 5%, transparent);
+  --instrument-major: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+@media (max-width: 760px) {
+  .feature-hero .hero-portrait::before,
+  .feature-hero .hero-portrait::after {
+    inset-inline-end: -.7rem;
+    inset-block-start: -.7rem;
+  }
+
+  .feature-hero::before {
+    background-size: 72px 72px, 72px 72px, 18px 18px, 18px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-hero .hero-portrait::before { animation: none; }
+}
+
+.feature-hero .hero-avatar { width: min(calc(100% - 16px), 21rem); }
+.feature-hero .hero-avatar .portrait-image { aspect-ratio: 1; }
+.feature-hero .hero-avatar img { object-fit: contain; }
+.hero-avatar figcaption a:hover { color: var(--rust); }

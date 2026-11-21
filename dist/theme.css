@@ -1,0 +1,41 @@
+.masthead-controls{display:flex;gap:6px;align-items:center}
+#theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:6px 9px;border:1px solid var(--rule);background:transparent;font:500 .69rem var(--mono);white-space:nowrap}
+#theme-toggle[hidden]{display:none}
+#theme-toggle i{display:block;width:12px;height:12px;border:1px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+#theme-toggle[aria-pressed=true]{color:var(--js);border-color:var(--rule)}
+@media(max-width:760px){
+  .masthead{gap:8px}
+  .masthead nav{column-gap:clamp(9px,2vw,17px)}
+}
+@media(max-width:650px){
+  .masthead{display:grid;grid-template-columns:1fr auto;padding:10px 0;gap:7px 10px}
+  .masthead nav{grid-column:1/-1;grid-row:2;justify-content:start}
+  .masthead::after{content:none}
+  .masthead-controls{grid-column:2;grid-row:1}
+  #theme-toggle,#motion-toggle{min-height:28px}
+}
+
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#191714;
+  --ink:#f0e5d1;
+  --rust:#f09973;
+  --js:#f1d353;
+  --rule:#65574a;
+  --cinema-accent:#f1d353;
+  --cinema-rust:#dc8763;
+  background:#191714;
+}
+html[data-theme="dark"] body{background:radial-gradient(ellipse at 11% 4%,#32261d 0%,transparent 30rem),var(--paper)}
+html[data-theme="dark"] :focus-visible{outline-color:var(--js)}
+html[data-theme="dark"] .hero-cta{background:var(--js);color:#231b13}
+html[data-theme="dark"] .hero-cta:hover{background:#ffe58a;color:#231b13}
+html[data-theme="dark"] .hero-stack li{border-color:#776455}
+html[data-theme="dark"] .hero-stack li:first-child{color:#221c13;border-color:var(--js)}
+html[data-theme="dark"] .hero-stack li:nth-child(2){color:#f5ab87;border-color:#b27458}
+html[data-theme="dark"] .hero-portrait figcaption{color:#c7ad95}
+html[data-theme="dark"] .portrait-image{outline-color:#a9886d}
+html[data-theme="dark"] .notebook{background:#1e1a16}
+html[data-theme="dark"] .notebook-tabs button{color:var(--ink);border-color:#8c7765}
+html[data-theme="dark"] .notebook-tabs button[aria-pressed=true]{color:#231b13;border-color:var(--js)}
+html[data-theme="dark"] #notebook-card{background:#151310;border-left-color:#c97853}
