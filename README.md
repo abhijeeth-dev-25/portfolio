@@ -1,7 +1,6 @@
 <p align="center">
-  <img src="./assests/banner.svg" alt="FERRIC — Portfolio of Abhijeethkar Geddam" width="100%" />
+  <img src="https://raw.githubusercontent.com/abhijeeth-dev-25/portfolio/main/assests/banner.svg" alt="FERRIC — Portfolio of Abhijeethkar Geddam" width="100%" />
 </p>
-
 # Portfolio
 
 Developer portfolio of Abhijeethkar Geddam featuring five project case studies, an interactive 3D project viewer, a browser-only MenuDot walkthrough, and a printable résumé.
