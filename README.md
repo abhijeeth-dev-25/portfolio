@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="FERRIC — Portfolio of Abhijeethkar Geddam" width="100%" />
+  <img src="./assests/banner.svg" alt="FERRIC — Portfolio of Abhijeethkar Geddam" width="100%" />
 </p>
 
 # Portfolio
