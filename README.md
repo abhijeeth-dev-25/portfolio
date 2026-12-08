@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/banner.svg" alt="FERRIC — Portfolio of Abhijeethkar Geddam" width="100%" />
+</p>
+
 # Portfolio
 
 Developer portfolio of Abhijeethkar Geddam featuring five project case studies, an interactive 3D project viewer, a browser-only MenuDot walkthrough, and a printable résumé.
@@ -11,6 +15,7 @@ Developer portfolio of Abhijeethkar Geddam featuring five project case studies, 
 
 ## Project Structure
 
+- `assets/` — Static README visual assets (`assets/banner.svg`).
 - `dist/` — Static site output, styles, and project data (`dist/projects.mjs`).
 - `interface/` — Command palette and scroll HUD source files.
 
